@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "cargo_lock_sha256": "495257db4aae24445554801d1d34548e1e10295e013018ba8f5a545f827ee6b5",
+  "cargo_lock_sha256": "86a1d7a6cbdb9a2ef5b20fe83298afdf5cdbea8b9ca443f0e5f1aa1e85b00da2",
   "manifest_sha256": {
-    "Cargo.toml": "08bcdc381c9e995039557cceeebf8e85860691e081e1aefe7c90d5d89d28b401"
+    "Cargo.toml": "66af15d1b0d78805f22d843861fbac9f63f0505ed93165d00fce24d71bc3bd67"
   },
   "target_resolves": {
     "base": {
@@ -219,7 +219,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "iac-forge-0.1.5": {
+      "iac-forge-0.2.1": {
         "runtime_dependencies": [
           {
             "name": "blake3",
@@ -243,7 +243,7 @@
           },
           {
             "name": "openapi_forge",
-            "package_key": "openapi-forge-0.1.7",
+            "package_key": "openapi-forge-0.1.10",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -253,7 +253,7 @@
           },
           {
             "name": "takumi",
-            "package_key": "pleme-io-takumi-0.1.2",
+            "package_key": "pleme-io-takumi-0.1.6",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -295,7 +295,7 @@
           },
           {
             "name": "toml",
-            "package_key": "toml-0.8.23",
+            "package_key": "toml-1.2.3+spec-1.1.0",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -383,7 +383,7 @@
           "std"
         ]
       },
-      "openapi-forge-0.1.7": {
+      "openapi-forge-0.1.10": {
         "runtime_dependencies": [
           {
             "name": "indexmap",
@@ -399,7 +399,7 @@
           },
           {
             "name": "takumi",
-            "package_key": "pleme-io-takumi-0.1.2",
+            "package_key": "pleme-io-takumi-0.1.6",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -409,7 +409,7 @@
           },
           {
             "name": "sekkei",
-            "package_key": "sekkei-0.1.1",
+            "package_key": "sekkei-0.2.2",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -440,8 +440,8 @@
             "tree": "target"
           },
           {
-            "name": "serde_yaml_ng",
-            "package_key": "serde_yaml_ng-0.10.0",
+            "name": "serde_norway",
+            "package_key": "serde_norway-0.9.42",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -463,7 +463,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "pleme-io-takumi-0.1.2": {
+      "pleme-io-takumi-0.1.6": {
         "runtime_dependencies": [
           {
             "name": "indexmap",
@@ -479,7 +479,7 @@
           },
           {
             "name": "sekkei",
-            "package_key": "sekkei-0.1.1",
+            "package_key": "sekkei-0.2.2",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -556,7 +556,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "sekkei-0.1.1": {
+      "sekkei-0.2.2": {
         "runtime_dependencies": [
           {
             "name": "serde",
@@ -581,8 +581,8 @@
             "tree": "target"
           },
           {
-            "name": "serde_yaml_ng",
-            "package_key": "serde_yaml_ng-0.10.0",
+            "name": "serde_norway",
+            "package_key": "serde_norway-0.9.42",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -641,6 +641,7 @@
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
+          "alloc",
           "result",
           "std"
         ]
@@ -742,25 +743,7 @@
           "std"
         ]
       },
-      "serde_spanned-0.6.9": {
-        "runtime_dependencies": [
-          {
-            "name": "serde",
-            "package_key": "serde-1.0.229",
-            "kind": "normal",
-            "features": [],
-            "uses_default_features": true,
-            "optional": true,
-            "target": null,
-            "tree": "target"
-          }
-        ],
-        "build_dependencies": [],
-        "features": [
-          "serde"
-        ]
-      },
-      "serde_yaml_ng-0.10.0": {
+      "serde_norway-0.9.42": {
         "runtime_dependencies": [
           {
             "name": "indexmap",
@@ -803,8 +786,8 @@
             "tree": "target"
           },
           {
-            "name": "unsafe_libyaml",
-            "package_key": "unsafe-libyaml-0.2.11",
+            "name": "unsafe_libyaml_norway",
+            "package_key": "unsafe-libyaml-norway-0.2.15",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -815,6 +798,26 @@
         ],
         "build_dependencies": [],
         "features": []
+      },
+      "serde_spanned-1.1.3": {
+        "runtime_dependencies": [
+          {
+            "name": "serde_core",
+            "package_key": "serde_core-1.0.229",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "alloc",
+          "serde",
+          "std"
+        ]
       },
       "shlex-2.0.1": {
         "runtime_dependencies": [],
@@ -828,7 +831,7 @@
         "runtime_dependencies": [
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.1.5",
+            "package_key": "iac-forge-0.2.1",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1013,49 +1016,73 @@
         "build_dependencies": [],
         "features": []
       },
-      "toml-0.8.23": {
+      "toml-1.2.3+spec-1.1.0": {
         "runtime_dependencies": [
           {
-            "name": "serde",
-            "package_key": "serde-1.0.229",
+            "name": "serde_core",
+            "package_key": "serde_core-1.0.229",
             "kind": "normal",
-            "features": [],
-            "uses_default_features": true,
-            "optional": false,
+            "features": [
+              "alloc"
+            ],
+            "uses_default_features": false,
+            "optional": true,
             "target": null,
             "tree": "target"
           },
           {
             "name": "serde_spanned",
-            "package_key": "serde_spanned-0.6.9",
+            "package_key": "serde_spanned-1.1.3",
             "kind": "normal",
             "features": [
-              "serde"
+              "alloc"
             ],
-            "uses_default_features": true,
+            "uses_default_features": false,
             "optional": false,
             "target": null,
             "tree": "target"
           },
           {
             "name": "toml_datetime",
-            "package_key": "toml_datetime-0.6.11",
+            "package_key": "toml_datetime-1.1.3+spec-1.1.0",
             "kind": "normal",
             "features": [
-              "serde"
+              "alloc"
             ],
-            "uses_default_features": true,
+            "uses_default_features": false,
             "optional": false,
             "target": null,
             "tree": "target"
           },
           {
-            "name": "toml_edit",
-            "package_key": "toml_edit-0.22.27",
+            "name": "toml_parser",
+            "package_key": "toml_parser-1.1.7+spec-1.1.0",
             "kind": "normal",
             "features": [
-              "serde"
+              "alloc"
             ],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "toml_writer",
+            "package_key": "toml_writer-1.2.0+spec-1.1.0",
+            "kind": "normal",
+            "features": [
+              "alloc"
+            ],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "winnow",
+            "package_key": "winnow-1.0.5",
+            "kind": "normal",
+            "features": [],
             "uses_default_features": false,
             "optional": true,
             "target": null,
@@ -1066,17 +1093,19 @@
         "features": [
           "default",
           "display",
-          "parse"
+          "parse",
+          "serde",
+          "std"
         ]
       },
-      "toml_datetime-0.6.11": {
+      "toml_datetime-1.1.3+spec-1.1.0": {
         "runtime_dependencies": [
           {
-            "name": "serde",
-            "package_key": "serde-1.0.229",
+            "name": "serde_core",
+            "package_key": "serde_core-1.0.229",
             "kind": "normal",
             "features": [],
-            "uses_default_features": true,
+            "uses_default_features": false,
             "optional": true,
             "target": null,
             "tree": "target"
@@ -1084,89 +1113,35 @@
         ],
         "build_dependencies": [],
         "features": [
-          "serde"
+          "alloc",
+          "serde",
+          "std"
         ]
       },
-      "toml_edit-0.22.27": {
+      "toml_parser-1.1.7+spec-1.1.0": {
         "runtime_dependencies": [
-          {
-            "name": "indexmap",
-            "package_key": "indexmap-2.14.0",
-            "kind": "normal",
-            "features": [
-              "std"
-            ],
-            "uses_default_features": true,
-            "optional": false,
-            "target": null,
-            "tree": "target"
-          },
-          {
-            "name": "serde",
-            "package_key": "serde-1.0.229",
-            "kind": "normal",
-            "features": [],
-            "uses_default_features": true,
-            "optional": true,
-            "target": null,
-            "tree": "target"
-          },
-          {
-            "name": "serde_spanned",
-            "package_key": "serde_spanned-0.6.9",
-            "kind": "normal",
-            "features": [
-              "serde"
-            ],
-            "uses_default_features": true,
-            "optional": true,
-            "target": null,
-            "tree": "target"
-          },
-          {
-            "name": "toml_datetime",
-            "package_key": "toml_datetime-0.6.11",
-            "kind": "normal",
-            "features": [],
-            "uses_default_features": true,
-            "optional": false,
-            "target": null,
-            "tree": "target"
-          },
-          {
-            "name": "toml_write",
-            "package_key": "toml_write-0.1.2",
-            "kind": "normal",
-            "features": [],
-            "uses_default_features": true,
-            "optional": true,
-            "target": null,
-            "tree": "target"
-          },
           {
             "name": "winnow",
-            "package_key": "winnow-0.7.15",
+            "package_key": "winnow-1.0.5",
             "kind": "normal",
             "features": [],
-            "uses_default_features": true,
-            "optional": true,
+            "uses_default_features": false,
+            "optional": false,
             "target": null,
             "tree": "target"
           }
         ],
         "build_dependencies": [],
         "features": [
-          "display",
-          "parse",
-          "serde"
+          "alloc",
+          "std"
         ]
       },
-      "toml_write-0.1.2": {
+      "toml_writer-1.2.0+spec-1.1.0": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
           "alloc",
-          "default",
           "std"
         ]
       },
@@ -1175,19 +1150,15 @@
         "build_dependencies": [],
         "features": []
       },
-      "unsafe-libyaml-0.2.11": {
+      "unsafe-libyaml-norway-0.2.15": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
       },
-      "winnow-0.7.15": {
+      "winnow-1.0.5": {
         "runtime_dependencies": [],
         "build_dependencies": [],
-        "features": [
-          "alloc",
-          "default",
-          "std"
-        ]
+        "features": []
       },
       "zmij-1.0.23": {
         "runtime_dependencies": [],
@@ -2270,7 +2241,7 @@
     "hashbrown-0.17.1": {
       "edition": "2024"
     },
-    "iac-forge-0.1.5": {
+    "iac-forge-0.2.1": {
       "edition": "2024"
     },
     "indexmap-2.14.0": {
@@ -2295,10 +2266,10 @@
     "once_cell-1.21.4": {
       "edition": "2021"
     },
-    "openapi-forge-0.1.7": {
+    "openapi-forge-0.1.10": {
       "edition": "2024"
     },
-    "pleme-io-takumi-0.1.2": {
+    "pleme-io-takumi-0.1.6": {
       "edition": "2024"
     },
     "proc-macro2-1.0.107": {
@@ -2316,7 +2287,7 @@
     "ryu-1.0.23": {
       "edition": "2021"
     },
-    "sekkei-0.1.1": {
+    "sekkei-0.2.2": {
       "edition": "2024"
     },
     "serde-1.0.229": {
@@ -2335,11 +2306,11 @@
       "edition": "2021",
       "build_script": "build.rs"
     },
-    "serde_spanned-0.6.9": {
+    "serde_norway-0.9.42": {
       "edition": "2021"
     },
-    "serde_yaml_ng-0.10.0": {
-      "edition": "2021"
+    "serde_spanned-1.1.3": {
+      "edition": "2024"
     },
     "shlex-2.0.1": {
       "edition": "2018"
@@ -2365,22 +2336,22 @@
       "edition": "2021",
       "proc_macro": true
     },
-    "toml-0.8.23": {
-      "edition": "2021"
+    "toml-1.2.3+spec-1.1.0": {
+      "edition": "2024"
     },
-    "toml_datetime-0.6.11": {
-      "edition": "2021"
+    "toml_datetime-1.1.3+spec-1.1.0": {
+      "edition": "2024"
     },
-    "toml_edit-0.22.27": {
-      "edition": "2021"
+    "toml_parser-1.1.7+spec-1.1.0": {
+      "edition": "2024"
     },
-    "toml_write-0.1.2": {
-      "edition": "2021"
+    "toml_writer-1.2.0+spec-1.1.0": {
+      "edition": "2024"
     },
     "unicode-ident-1.0.24": {
       "edition": "2021"
     },
-    "unsafe-libyaml-0.2.11": {
+    "unsafe-libyaml-norway-0.2.15": {
       "edition": "2021",
       "binaries": [
         {
@@ -2393,7 +2364,7 @@
         }
       ]
     },
-    "winnow-0.7.15": {
+    "winnow-1.0.5": {
       "edition": "2021"
     },
     "zmij-1.0.23": {
