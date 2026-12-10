@@ -129,7 +129,8 @@ fn generate_table(source: &dyn TableSource, provider: &IacProvider) -> String {
     };
 
     let columns = generate_columns(source.attributes());
-    format_table_go(&names, &description, &columns)
+    let uses_transform = source.attributes().iter().any(IacAttribute::is_noop);
+    format_table_go(&names, &description, &columns, uses_transform)
 }
 
 /// Map an `IacType` to the Steampipe `proto.ColumnType_*` constant.
@@ -163,13 +164,23 @@ pub fn generate_data_source_table_file(ds: &IacDataSource, provider: &IacProvide
 ///
 /// Shared by both resource and data-source table generation to avoid
 /// duplicating the Go template.
-fn format_table_go(names: &TableNames, description: &str, columns: &str) -> String {
+fn format_table_go(
+    names: &TableNames,
+    description: &str,
+    columns: &str,
+    uses_transform: bool,
+) -> String {
     let provider_name = &names.provider_name;
     let provider_pascal = &names.provider_pascal;
     let pascal_name = &names.pascal_name;
     let table_name = &names.table_name;
     let provider_pascal_lower = lowercase_first(provider_pascal);
     let escaped_description = escape_go_string(description);
+    let transform_import = if uses_transform {
+        "\n\t\"github.com/turbot/steampipe-plugin-sdk/v5/plugin/transform\""
+    } else {
+        ""
+    };
 
     format!(
         r#"package {provider_name}
@@ -178,7 +189,7 @@ import (
 	"context"
 
 	"github.com/turbot/steampipe-plugin-sdk/v5/grpc/proto"
-	"github.com/turbot/steampipe-plugin-sdk/v5/plugin"
+	"github.com/turbot/steampipe-plugin-sdk/v5/plugin"{transform_import}
 )
 
 func table{provider_pascal}{pascal_name}() *plugin.Table {{
@@ -294,13 +305,20 @@ fn generate_columns(attributes: &[IacAttribute]) -> String {
         .iter()
         .map(|attr| {
             let col_type = ColumnType::from(&attr.iac_type);
-            let desc = if attr.description.is_empty() {
-                format!("The {} field.", attr.canonical_name)
+            let desc = match attr.deprecation_message() {
+                Some(message) => message,
+                None if attr.description.is_empty() => {
+                    format!("The {} field.", attr.canonical_name)
+                }
+                None => attr.description.clone(),
+            };
+            let transform = if attr.is_noop() {
+                "\t\t\tTransform:   transform.FromConstant(nil),\n"
             } else {
-                attr.description.clone()
+                ""
             };
             format!(
-                "\t\t{{\n\t\t\tName:        \"{name}\",\n\t\t\tType:        {col_type},\n\t\t\tDescription: \"{desc}\",\n\t\t}},",
+                "\t\t{{\n\t\t\tName:        \"{name}\",\n\t\t\tType:        {col_type},\n\t\t\tDescription: \"{desc}\",\n{transform}\t\t}},",
                 name = attr.canonical_name,
                 desc = escape_go_string(&desc),
             )
@@ -843,5 +861,74 @@ mod tests {
         assert!(code.contains("\"akeyless_item\": tableAkeylessItem()"));
         assert!(code.contains("\"akeyless_role\": tableAkeylessRole()"));
         assert!(code.contains("\"akeyless_target\": tableAkeylessTarget()"));
+    }
+
+    fn column_block<'a>(code: &'a str, name: &str) -> Option<&'a str> {
+        let start = code.find(&format!("Name:        \"{name}\""))?;
+        let end = start + code[start..].find("\t\t},")?;
+        Some(&code[start..end])
+    }
+
+    #[test]
+    fn noop_marker_resource_column_kept_deprecated_and_never_populated() {
+        use iac_forge::testing::noop;
+        let provider = test_provider("acme");
+        let carried = noop::carried_resource();
+        let attr = carried
+            .attributes
+            .iter()
+            .find(|a| a.canonical_name == noop::NOOP_CANONICAL)
+            .expect("carried noop attribute");
+        assert!(attr.is_noop());
+        assert_eq!(attr.deprecation_message(), Some(noop::message()));
+        assert!(noop::message().contains(noop::NOTE));
+
+        let code = generate_table_file(&carried, &provider);
+        let block = column_block(&code, noop::NOOP_CANONICAL).expect("noop column kept");
+        assert!(block.contains(&format!("Description: \"{}\"", noop::message())));
+        assert!(block.contains("Transform:   transform.FromConstant(nil)"));
+        assert!(!block.contains("FromField"));
+        assert!(!block.contains("FromGo"));
+        assert!(code.contains("\"github.com/turbot/steampipe-plugin-sdk/v5/plugin/transform\""));
+        assert!(!code.contains("KeyColumns"));
+
+        let kept = column_block(&code, noop::KEPT_API).expect("kept column");
+        assert!(!kept.contains("Transform"));
+        assert!(!kept.contains("deprecated"));
+    }
+
+    #[test]
+    fn noop_marker_old_resource_column_populated_as_today() {
+        use iac_forge::testing::noop;
+        let provider = test_provider("acme");
+        let old = noop::old_resource();
+        assert!(old.attributes.iter().all(|a| !a.is_noop()));
+
+        let code = generate_table_file(&old, &provider);
+        let block = column_block(&code, noop::NOOP_CANONICAL).expect("old column");
+        assert!(!block.contains("Transform"));
+        assert!(!block.contains("deprecated"));
+        assert!(!code.contains("plugin/transform"));
+    }
+
+    #[test]
+    fn noop_marker_data_source_column_kept_and_not_a_qual() {
+        use iac_forge::testing::noop;
+        let provider = test_provider("acme");
+        let ds = noop::carried_data_source();
+        let attr = ds
+            .attributes
+            .iter()
+            .find(|a| a.canonical_name == noop::NOOP_DS_CANONICAL)
+            .expect("carried noop data source attribute");
+        assert!(attr.is_noop());
+        assert!(!attr.is_sent());
+
+        let code = generate_data_source_table_file(&ds, &provider);
+        let block = column_block(&code, noop::NOOP_DS_CANONICAL).expect("noop ds column kept");
+        assert!(block.contains(&format!("Description: \"{}\"", noop::message())));
+        assert!(block.contains("Transform:   transform.FromConstant(nil)"));
+        assert!(!code.contains("KeyColumns"));
+        assert!(!code.contains("EqualsQual"));
     }
 }
